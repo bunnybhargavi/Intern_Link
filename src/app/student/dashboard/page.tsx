@@ -102,7 +102,6 @@ export default async function StudentDashboard() {
         <div className="space-y-4">
             {applicationsWithProjects.map(app => (
                 <Card key={app.id}>
-                  <Link href={`/applications/${app.id}`} className="block hover:bg-muted/50">
                     <CardContent className="p-4 grid grid-cols-2 md:grid-cols-4 items-center gap-4">
                         <div className="md:col-span-2">
                             <h3 className="font-semibold text-lg">{app.project?.title}</h3>
@@ -124,7 +123,6 @@ export default async function StudentDashboard() {
                              </Button>
                         </div>
                     </CardContent>
-                  </Link>
                 </Card>
             ))}
              {applications.length === 0 && (
