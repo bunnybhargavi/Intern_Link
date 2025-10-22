@@ -125,7 +125,7 @@ export function Navbar() {
         <Link href="/" className="flex items-center gap-3">
           <Logo />
           <span className="font-headline text-xl font-bold hidden sm:inline-block">
-            ProjectConnect
+            InternLink
           </span>
         </Link>
         
@@ -157,7 +157,7 @@ export function Navbar() {
                      <Link href="/" className="flex items-center gap-3" onClick={() => setMobileMenuOpen(false)}>
                         <Logo />
                         <span className="font-headline text-xl font-bold">
-                            ProjectConnect
+                            InternLink
                         </span>
                     </Link>
                     <Button variant="ghost" size="icon" onClick={() => setMobileMenuOpen(false)}>

@@ -5,7 +5,7 @@ import { Navbar } from '@/components/Navbar';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'ProjectConnect',
+  title: 'InternLink',
   description: 'Connect with projects and showcase your skills.',
 };
 

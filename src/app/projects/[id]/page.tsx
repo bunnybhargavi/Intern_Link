@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   return {
-    title: `${project.title} | ProjectConnect`,
+    title: `${project.title} | InternLink`,
     description: project.description,
   };
 }
