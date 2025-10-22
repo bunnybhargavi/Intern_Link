@@ -1,3 +1,40 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "project-1",
+      "description": "A developer working on a laptop in a modern office.",
+      "imageUrl": "https://images.unsplash.com/photo-1624267583657-6ad9c184fae0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHx0ZWNobm9sb2d5JTIwb2ZmaWNlfGVufDB8fHx8MTc2MTA2MjI1N3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "technology office"
+    },
+    {
+      "id": "project-2",
+      "description": "A team collaborating around a whiteboard with charts.",
+      "imageUrl": "https://images.unsplash.com/photo-1545987796-200677ee1011?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxkYXRhJTIwYW5hbHl0aWNzfGVufDB8fHx8MTc2MTA2OTU5Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "data analytics"
+    },
+    {
+      "id": "project-3",
+      "description": "A sleek mobile phone displaying a modern app interface.",
+      "imageUrl": "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtb2JpbGUlMjBhcHB8ZW58MHx8fHwxNzYxMDc2ODI3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "mobile app"
+    },
+    {
+      "id": "project-4",
+      "description": "A person sketching wireframes for a new website design.",
+      "imageUrl": "https://images.unsplash.com/photo-1650081221669-fccab00c76a0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8ZGVzaWduJTIwd2lyZWZyYW1lfGVufDB8fHx8MTc2MTExOTEwNHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "design wireframe"
+    },
+    {
+      "id": "project-5",
+      "description": "Cloud servers and network infrastructure visualization.",
+      "imageUrl": "https://images.unsplash.com/photo-1685232436889-858c265cc68a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxjbG91ZCUyMGluZnJhc3RydWN0dXJlfGVufDB8fHx8MTc2MTA5NTE0OHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cloud infrastructure"
+    },
+    {
+      "id": "project-6",
+      "description": "An autonomous drone flying over a landscape.",
+      "imageUrl": "https://images.unsplash.com/photo-1607764842555-cf8b3af063f5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxyb2JvdGljcyUyMGRyb25lfGVufDB8fHx8MTc2MTE1ODY5M3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "robotics drone"
+    }
+  ]
 }
