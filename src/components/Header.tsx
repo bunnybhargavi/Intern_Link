@@ -11,7 +11,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { Logo } from '@/components/Logo';
 import { getCurrentUser } from '@/lib/data';
-import { LogOut, User as UserIcon, LayoutDashboard } from 'lucide-react';
+import { LogOut, User as UserIcon, LayoutDashboard, BookCopy } from 'lucide-react';
 
 export async function Header() {
   const user = await getCurrentUser();
@@ -26,6 +26,14 @@ export async function Header() {
           </span>
         </Link>
         <div className="flex items-center gap-4">
+          {user.role === 'student' && (
+             <Button variant="ghost" asChild>
+                <Link href="/student/dashboard">
+                    <BookCopy className="mr-2" />
+                    My Dashboard
+                </Link>
+             </Button>
+          )}
           {user.role === 'mentor' && (
             <Button variant="outline" asChild>
               <Link href="/mentor/dashboard">
@@ -58,10 +66,20 @@ export async function Header() {
                 </div>
               </DropdownMenuLabel>
               <DropdownMenuSeparator />
-              <DropdownMenuItem>
-                <UserIcon className="mr-2 h-4 w-4" />
-                <span>Profile</span>
+              <DropdownMenuItem asChild>
+                <Link href="/profile">
+                  <UserIcon className="mr-2 h-4 w-4" />
+                  <span>Profile</span>
+                </Link>
               </DropdownMenuItem>
+               {user.role === 'student' && (
+                <DropdownMenuItem asChild>
+                  <Link href="/student/dashboard">
+                    <BookCopy className="mr-2 h-4 w-4" />
+                    <span>Student Dashboard</span>
+                  </Link>
+                </DropdownMenuItem>
+              )}
               {user.role === 'mentor' && (
                 <DropdownMenuItem asChild>
                   <Link href="/mentor/dashboard">

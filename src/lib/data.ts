@@ -8,6 +8,8 @@ const users: User[] = [
     email: 'alex.doe@university.edu',
     role: 'student',
     avatarUrl: 'https://i.pravatar.cc/150?u=alexdoe',
+    projectsCompleted: 1,
+    skills: ['React', 'Node.js', 'Firebase', 'Data Visualization']
   },
   {
     id: 'user_mentor_1',
@@ -23,6 +25,8 @@ const users: User[] = [
     email: 'sam.ray@university.edu',
     role: 'student',
     avatarUrl: 'https://i.pravatar.cc/150?u=samray',
+    projectsCompleted: 0,
+    skills: ['Python', 'Machine Learning', 'Data Analysis']
   },
 ];
 
@@ -202,6 +206,11 @@ export const getCurrentUser = async (): Promise<User> => {
   return Promise.resolve(users[0]);
 };
 
+export const getApplicationById = async (
+  applicationId: string
+): Promise<Application | undefined> => {
+  return Promise.resolve(applications.find((a) => a.id === applicationId));
+};
 
 export const getApplicationForProject = async (
   projectId: string,
@@ -216,6 +225,10 @@ export const getApplicationForProject = async (
 
 export const getApplicationsForProject = async (projectId: string): Promise<Application[]> => {
     return Promise.resolve(applications.filter(a => a.projectId === projectId));
+}
+
+export const getApplicationsByStudentId = async (studentId: string): Promise<Application[]> => {
+    return Promise.resolve(applications.filter(a => a.studentId === studentId));
 }
 
 export const getDiscussionsForProject = async (projectId: string): Promise<Discussion[]> => {

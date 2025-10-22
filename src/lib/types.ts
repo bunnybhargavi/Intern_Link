@@ -34,6 +34,8 @@ export type User = {
   role: 'student' | 'company' | 'mentor';
   avatarUrl: string;
   companyId?: string; // for mentors/company accounts
+  projectsCompleted?: number;
+  skills?: string[];
 };
 
 export type Discussion = {
