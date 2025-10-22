@@ -48,7 +48,7 @@ export default async function ProjectPage({ params }: Props) {
 
   return (
     <div className="container mx-auto max-w-6xl py-8 px-4 md:px-6">
-      <Breadcrumb className="mb-8">
+      <Breadcrumb className="mb-8 hidden md:flex">
         <BreadcrumbList>
           <BreadcrumbItem>
             <BreadcrumbLink href="/">Home</BreadcrumbLink>

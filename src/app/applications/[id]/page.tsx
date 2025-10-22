@@ -52,14 +52,14 @@ function MentorFeedback({
   return (
     <Card>
       <CardHeader>
-        <div className="flex justify-between items-start">
+        <div className="flex flex-col sm:flex-row justify-between items-start gap-4">
           <div>
             <CardTitle className="font-headline">Mentor Review</CardTitle>
             <CardDescription>
               Feedback on your project submission.
             </CardDescription>
           </div>
-          <div className="flex items-center gap-1 bg-yellow-100 dark:bg-yellow-900/50 text-yellow-600 dark:text-yellow-300 border border-yellow-200 dark:border-yellow-800 rounded-full px-3 py-1 text-sm font-bold">
+          <div className="flex items-center gap-1 bg-yellow-100 dark:bg-yellow-900/50 text-yellow-600 dark:text-yellow-300 border border-yellow-200 dark:border-yellow-800 rounded-full px-3 py-1 text-sm font-bold flex-shrink-0">
             <Star className="w-4 h-4 text-yellow-500 fill-current" />
             <span>
               {rating} / 5
@@ -92,7 +92,7 @@ export default async function ApplicationDetailsPage({
 
   return (
     <div className="container mx-auto max-w-4xl py-8 px-4 md:px-6">
-      <Breadcrumb className="mb-8">
+      <Breadcrumb className="mb-8 hidden md:flex">
         <BreadcrumbList>
           <BreadcrumbItem>
             <BreadcrumbLink href="/student/dashboard">Dashboard</BreadcrumbLink>
@@ -118,7 +118,7 @@ export default async function ApplicationDetailsPage({
                     />
                 </div>
                 <div>
-                    <CardTitle className="font-headline text-2xl">{project.title}</CardTitle>
+                    <CardTitle className="font-headline text-xl md:text-2xl">{project.title}</CardTitle>
                     <CardDescription>by {project.company}</CardDescription>
                      <div className="flex items-center gap-2 mt-2">
                         <Badge variant={application.status === 'completed' ? 'default' : 'outline'} className="capitalize">{application.status}</Badge>
@@ -139,12 +139,12 @@ export default async function ApplicationDetailsPage({
                   className="flex items-center gap-2 text-blue-500 hover:underline"
                 >
                   <ExternalLink className="w-4 h-4" />
-                  <span>{application.submissionLink}</span>
+                  <span className="truncate">{application.submissionLink}</span>
                 </Link>
               </div>
             )}
           </CardContent>
-          <CardFooter className="gap-2">
+          <CardFooter className="flex-col sm:flex-row gap-2">
             {application.status === 'completed' && application.certificateURL && (
               <Button asChild>
                 <Link href={`/certificate/${application.id}`}>

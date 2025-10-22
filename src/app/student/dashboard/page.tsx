@@ -103,15 +103,15 @@ export default async function StudentDashboard() {
             {applicationsWithProjects.map(app => (
                 <Card key={app.id}>
                     <CardContent className="p-4 grid grid-cols-2 md:grid-cols-4 items-center gap-4">
-                        <div className="md:col-span-2">
+                        <div className="col-span-2">
                             <h3 className="font-semibold text-lg">{app.project?.title}</h3>
                             <p className="text-sm text-muted-foreground">{app.project?.company}</p>
                         </div>
-                         <div className="flex items-center gap-2">
+                         <div className="flex items-center gap-2 col-span-2 md:col-span-1 justify-start md:justify-center">
                             {statusIcons[app.status]}
                             <Badge variant={app.status === 'completed' ? 'default' : 'outline'} className="capitalize">{app.status}</Badge>
                         </div>
-                        <div className="flex justify-end items-center gap-2 col-start-2 md:col-start-4">
+                        <div className="flex justify-end items-center gap-2 col-span-2 md:col-span-1">
                              {app.status === 'completed' && app.mentorRating && (
                                 <div className="flex items-center gap-1 text-sm font-bold text-yellow-600">
                                     <Star className="w-4 h-4 text-yellow-500 fill-current" />

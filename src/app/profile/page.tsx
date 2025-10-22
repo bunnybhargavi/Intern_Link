@@ -29,7 +29,7 @@ export default async function ProfilePage() {
       <div className="grid gap-8">
         <Card>
             <CardHeader>
-                <div className="flex items-center gap-4">
+                <div className="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
                     <Avatar className="h-20 w-20 border-2 border-primary">
                         <AvatarImage src={user.avatarUrl} alt={user.name} />
                         <AvatarFallback className="text-2xl">
