@@ -131,7 +131,7 @@ let applications: Application[] = [
     updatedAt: new Date(Date.now() - 4 * 24 * 60 * 60 * 1000).toISOString(),
     submissionLink: 'https://github.com/alexdoe/smarthome-project',
     githubRepo: 'https://github.com/alexdoe/smarthome-project',
-    mentorFeedback: 'Excellent work, a very polished and well-documented project.',
+    mentorFeedback: 'Excellent work, Alex. The project was well-structured, the code was clean, and the final result exceeded our expectations. Your documentation was particularly impressive. Great job!',
     mentorRating: 5,
     certificateURL: '/certs/cert_app_3.pdf'
   },
@@ -152,7 +152,8 @@ let applications: Application[] = [
     updatedAt: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000).toISOString(),
     isGroupApplication: true,
     teamMembers: ['user_student_1', 'user_student_2'],
-    githubRepo: 'https://github.com/team-awesome/ai-finance-advisor'
+    githubRepo: 'https://github.com/team-awesome/ai-finance-advisor',
+    submissionLink: 'https://github.com/team-awesome/ai-finance-advisor'
   }
 ];
 
@@ -211,6 +212,16 @@ export const getApplicationById = async (
 ): Promise<Application | undefined> => {
   return Promise.resolve(applications.find((a) => a.id === applicationId));
 };
+
+export const getApplicationWithProject = async (
+  applicationId: string
+): Promise<(Application & { project?: Project }) | undefined> => {
+    const application = await getApplicationById(applicationId);
+    if (!application) return undefined;
+    const project = await getProjectById(application.projectId);
+    return { ...application, project };
+}
+
 
 export const getApplicationForProject = async (
   projectId: string,

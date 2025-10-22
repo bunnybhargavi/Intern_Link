@@ -11,7 +11,7 @@ import {
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
-import { Award, BookOpen, CheckCircle, FileClock, XCircle, Send } from 'lucide-react';
+import { Award, Star, CheckCircle, FileClock, XCircle, Send } from 'lucide-react';
 import { format } from 'date-fns';
 
 const statusIcons: { [key: string]: React.ReactNode } = {
@@ -102,26 +102,29 @@ export default async function StudentDashboard() {
         <div className="space-y-4">
             {applicationsWithProjects.map(app => (
                 <Card key={app.id}>
-                    <CardContent className="p-4 grid grid-cols-1 md:grid-cols-4 items-center gap-4">
+                  <Link href={`/applications/${app.id}`} className="block hover:bg-muted/50">
+                    <CardContent className="p-4 grid grid-cols-2 md:grid-cols-4 items-center gap-4">
                         <div className="md:col-span-2">
                             <h3 className="font-semibold text-lg">{app.project?.title}</h3>
                             <p className="text-sm text-muted-foreground">{app.project?.company}</p>
                         </div>
-                        <div className="flex items-center gap-2">
+                         <div className="flex items-center gap-2">
                             {statusIcons[app.status]}
                             <Badge variant={app.status === 'completed' ? 'default' : 'outline'} className="capitalize">{app.status}</Badge>
                         </div>
-                        <div className="flex justify-end gap-2">
-                             {app.status === 'completed' && app.certificateURL && (
-                                <Button asChild>
-                                    <Link href={`/certificate/${app.id}`}>View Certificate</Link>
-                                </Button>
+                        <div className="flex justify-end items-center gap-2 col-start-2 md:col-start-4">
+                             {app.status === 'completed' && app.mentorRating && (
+                                <div className="flex items-center gap-1 text-sm font-bold text-yellow-600">
+                                    <Star className="w-4 h-4 text-yellow-500 fill-current" />
+                                    <span>{app.mentorRating} / 5</span>
+                                </div>
                              )}
-                             <Button asChild variant="ghost">
-                                <Link href={`/projects/${app.projectId}`}>View Project</Link>
+                              <Button asChild variant="ghost">
+                                <Link href={`/applications/${app.id}`}>View Details</Link>
                              </Button>
                         </div>
                     </CardContent>
+                  </Link>
                 </Card>
             ))}
              {applications.length === 0 && (
