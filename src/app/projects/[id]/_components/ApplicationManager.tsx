@@ -1,7 +1,6 @@
 'use client';
 
-import { useEffect } from 'react';
-import { useFormState } from 'react-dom';
+import { useEffect, useActionState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -48,7 +47,7 @@ function ApplyCard({
   projectId: string;
   studentId: string;
 }) {
-  const [state, formAction] = useFormState(applyToProject.bind(null, projectId, studentId), null);
+  const [state, formAction] = useActionState(applyToProject.bind(null, projectId, studentId), null);
   const { toast } = useToast();
 
   useEffect(() => {
@@ -111,7 +110,7 @@ function SubmissionCard({
   applicationId: string;
 }) {
   const { toast } = useToast();
-  const [state, formAction] = useFormState(submitWork.bind(null, projectId, applicationId), null);
+  const [state, formAction] = useActionState(submitWork.bind(null, projectId, applicationId), null);
 
   const form = useForm<z.infer<typeof SubmissionSchema>>({
     resolver: zodResolver(SubmissionSchema),
