@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getProjectById, getApplicationForProject, getCurrentUser } from '@/lib/data';
 import ProjectDetails from './_components/ProjectDetails';
@@ -10,6 +11,8 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from '@/components/ui/breadcrumb';
+import { Button } from '@/components/ui/button';
+import { MessageSquare } from 'lucide-react';
 import type { Metadata } from 'next';
 
 type Props = {
@@ -61,12 +64,18 @@ export default async function ProjectPage({ params }: Props) {
           <ProjectDetails project={project} />
         </div>
         <div className="lg:col-span-1">
-          <div className="sticky top-24">
+          <div className="sticky top-24 space-y-6">
             <ApplicationManager
               project={project}
               initialApplication={application}
               user={user}
             />
+             <Button variant="outline" className="w-full" asChild>
+                <Link href={`/projects/${project.id}/discussion`}>
+                    <MessageSquare className="mr-2" />
+                    Project Discussion
+                </Link>
+             </Button>
           </div>
         </div>
       </div>

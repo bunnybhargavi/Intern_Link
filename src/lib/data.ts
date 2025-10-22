@@ -1,4 +1,4 @@
-import type { Project, Application, User } from './types';
+import type { Project, Application, User, Discussion } from './types';
 
 // Mock database tables
 const users: User[] = [
@@ -8,6 +8,21 @@ const users: User[] = [
     email: 'alex.doe@university.edu',
     role: 'student',
     avatarUrl: 'https://i.pravatar.cc/150?u=alexdoe',
+  },
+  {
+    id: 'user_mentor_1',
+    name: 'Jane Mentor',
+    email: 'jane.mentor@innovations.com',
+    role: 'mentor',
+    avatarUrl: 'https://i.pravatar.cc/150?u=janementor',
+    companyId: 'comp_1',
+  },
+  {
+    id: 'user_student_2',
+    name: 'Sam Ray',
+    email: 'sam.ray@university.edu',
+    role: 'student',
+    avatarUrl: 'https://i.pravatar.cc/150?u=samray',
   },
 ];
 
@@ -110,7 +125,11 @@ let applications: Application[] = [
     status: 'completed',
     appliedAt: new Date(Date.now() - 10 * 24 * 60 * 60 * 1000).toISOString(),
     updatedAt: new Date(Date.now() - 4 * 24 * 60 * 60 * 1000).toISOString(),
-    submissionLink: 'https://github.com/alexdoe/smarthome-project'
+    submissionLink: 'https://github.com/alexdoe/smarthome-project',
+    githubRepo: 'https://github.com/alexdoe/smarthome-project',
+    mentorFeedback: 'Excellent work, a very polished and well-documented project.',
+    mentorRating: 5,
+    certificateURL: '/certs/cert_app_3.pdf'
   },
   {
     id: 'app_4',
@@ -119,7 +138,39 @@ let applications: Application[] = [
     status: 'rejected',
     appliedAt: new Date(Date.now() - 6 * 24 * 60 * 60 * 1000).toISOString(),
     updatedAt: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString(),
+  },
+  {
+    id: 'app_5',
+    projectId: 'proj_1',
+    studentId: 'user_student_1',
+    status: 'submitted',
+    appliedAt: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString(),
+    updatedAt: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000).toISOString(),
+    isGroupApplication: true,
+    teamMembers: ['user_student_1', 'user_student_2'],
+    githubRepo: 'https://github.com/team-awesome/ai-finance-advisor'
   }
+];
+
+let discussions: Discussion[] = [
+    {
+        id: 'disc_1',
+        projectId: 'proj_1',
+        studentUid: 'user_student_2',
+        threadTitle: 'Feature Idea: Add crypto tracking',
+        initialComment: 'It would be great if we could also track cryptocurrency investments in addition to stocks. What does everyone think?',
+        status: 'Open',
+        createdAt: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000).toISOString(),
+    },
+    {
+        id: 'disc_2',
+        projectId: 'proj_1',
+        studentUid: 'user_mentor_1',
+        threadTitle: 'UI Feedback for the dashboard',
+        initialComment: 'The dashboard looks good, but the font size for the chart labels is a bit small. Could we increase it for better readability?',
+        status: 'Completed',
+        createdAt: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString(),
+    }
 ];
 
 // Data access functions
@@ -129,15 +180,28 @@ export const getProjects = async (): Promise<Project[]> => {
   return Promise.resolve(projects);
 };
 
+export const getProjectsByCompany = async (companyName: string): Promise<Project[]> => {
+  return Promise.resolve(projects.filter(p => p.company === companyName));
+};
+
+
 export const getProjectById = async (
   id: string
 ): Promise<Project | undefined> => {
   return Promise.resolve(projects.find((p) => p.id === id));
 };
 
+export const getUserById = async (id: string): Promise<User | undefined> => {
+    return Promise.resolve(users.find(u => u.id === id));
+}
+
 export const getCurrentUser = async (): Promise<User> => {
+  // To test different roles, you can change the index here
+  // 0: Alex Doe (student)
+  // 1: Jane Mentor (mentor)
   return Promise.resolve(users[0]);
 };
+
 
 export const getApplicationForProject = async (
   projectId: string,
@@ -149,6 +213,22 @@ export const getApplicationForProject = async (
     )
   );
 };
+
+export const getApplicationsForProject = async (projectId: string): Promise<Application[]> => {
+    return Promise.resolve(applications.filter(a => a.projectId === projectId));
+}
+
+export const getDiscussionsForProject = async (projectId: string): Promise<Discussion[]> => {
+    const projectDiscussions = discussions.filter(d => d.projectId === projectId);
+    // Add user data to discussions
+    const discussionsWithAuthors = await Promise.all(
+        projectDiscussions.map(async discussion => {
+            const author = await getUserById(discussion.studentUid);
+            return {...discussion, author };
+        })
+    );
+    return discussionsWithAuthors;
+}
 
 export const createApplication = (projectId: string, studentId: string): Application => {
     const newApplication: Application = {
@@ -170,8 +250,9 @@ export const updateApplication = (applicationId: string, submissionLink: string)
         applications[appIndex] = {
             ...applications[appIndex],
             submissionLink,
-            status: 'completed',
+            status: 'submitted', // Changed from 'completed' to 'submitted'
             updatedAt: new Date().toISOString(),
+            githubRepo: submissionLink, // Assuming submission link is the repo
         };
         console.log('Current applications:', applications);
         return applications[appIndex];
