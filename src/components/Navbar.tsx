@@ -28,6 +28,7 @@ import {
   Menu,
   X,
   Home,
+  Search,
 } from 'lucide-react';
 import type { User } from '@/lib/types';
 import { cn } from '@/lib/utils';
@@ -135,6 +136,11 @@ export function Navbar() {
         </nav>
 
         <div className="flex items-center gap-2">
+            <Button variant="ghost" size="icon">
+                <Search />
+                <span className="sr-only">Search</span>
+            </Button>
+
             {user ? (
                 <UserMenu user={user} />
             ) : (
