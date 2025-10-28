@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import { Logo } from './Logo';
 
 export function Footer() {
   return (
@@ -7,7 +6,6 @@ export function Footer() {
       <div className="container mx-auto py-6 px-4 md:px-6">
         <div className="flex flex-col md:flex-row justify-center items-center text-center gap-4">
           <div className="flex items-center gap-2">
-            <Logo />
             <p className="text-sm text-muted-foreground">
               &copy; {new Date().getFullYear()} InternLink. All rights reserved.
             </p>
