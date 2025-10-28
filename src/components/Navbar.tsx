@@ -36,6 +36,7 @@ import { cn } from '@/lib/utils';
 // We'll simulate it for now. This will be replaced by a proper hook later.
 import { useAuth } from '@/hooks/use-auth-sim';
 import { Input } from './ui/input';
+import { Skeleton } from './ui/skeleton';
 
 function NavLinks({ user, onLinkClick }: { user?: User | null, onLinkClick?: () => void }) {
   const pathname = usePathname();
@@ -118,7 +119,7 @@ function UserMenu({ user }: { user: User }) {
 
 
 export function Navbar() {
-  const { user } = useAuth();
+  const { user, loading } = useAuth();
   const [isMobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
@@ -133,7 +134,7 @@ export function Navbar() {
         
         {/* Desktop Nav */}
         <nav className="hidden md:flex items-center gap-2">
-            <NavLinks user={user} />
+            {!loading && user && <NavLinks user={user} />}
         </nav>
 
         <div className="flex items-center gap-2">
@@ -142,7 +143,9 @@ export function Navbar() {
                 <Input placeholder="Search..." className="pl-9 w-40 md:w-64" />
             </div>
 
-            {user ? (
+            {loading ? (
+                <Skeleton className="h-10 w-10 rounded-full" />
+            ) : user ? (
                 <UserMenu user={user} />
             ) : (
                 <Button asChild>
@@ -173,7 +176,7 @@ export function Navbar() {
                     </Button>
                   </div>
                   <nav className="flex flex-col gap-4">
-                    <NavLinks user={user} onLinkClick={() => setMobileMenuOpen(false)} />
+                    {!loading && user && <NavLinks user={user} onLinkClick={() => setMobileMenuOpen(false)} />}
                   </nav>
                 </div>
               </SheetContent>
