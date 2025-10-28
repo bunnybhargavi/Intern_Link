@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
@@ -40,12 +40,27 @@ import { Skeleton } from './ui/skeleton';
 
 function NavLinks({ user, onLinkClick }: { user?: User | null, onLinkClick?: () => void }) {
   const pathname = usePathname();
-  const links = [
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
+
+  const baseLinks = [
     { href: '/', label: 'Home', icon: <Home /> },
-    ...(user?.role === 'student' ? [{ href: '/student/dashboard', label: 'Dashboard', icon: <BookCopy /> }] : []),
-    ...(user?.role === 'mentor' ? [{ href: '/mentor/dashboard', label: 'Dashboard', icon: <LayoutDashboard /> }] : []),
-     { href: '/profile', label: 'Profile', icon: <UserIcon /> },
   ];
+
+  const userLinks = user ? [
+    ...(user.role === 'student' ? [{ href: '/student/dashboard', label: 'Dashboard', icon: <BookCopy /> }] : []),
+    ...(user.role === 'mentor' ? [{ href: '/mentor/dashboard', label: 'Dashboard', icon: <LayoutDashboard /> }] : []),
+    { href: '/profile', label: 'Profile', icon: <UserIcon /> },
+  ] : [];
+
+  const links = isClient ? [...baseLinks, ...userLinks] : baseLinks;
+
+  if (!isClient && user) {
+    return null;
+  }
 
   return (
     <>
@@ -134,7 +149,7 @@ export function Navbar() {
         
         {/* Desktop Nav */}
         <nav className="hidden md:flex items-center gap-2">
-            {!loading && user && <NavLinks user={user} />}
+            <NavLinks user={user} />
         </nav>
 
         <div className="flex items-center gap-2">
@@ -176,7 +191,7 @@ export function Navbar() {
                     </Button>
                   </div>
                   <nav className="flex flex-col gap-4">
-                    {!loading && user && <NavLinks user={user} onLinkClick={() => setMobileMenuOpen(false)} />}
+                    <NavLinks user={user} onLinkClick={() => setMobileMenuOpen(false)} />
                   </nav>
                 </div>
               </SheetContent>
