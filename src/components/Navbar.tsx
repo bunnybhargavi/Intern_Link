@@ -35,6 +35,7 @@ import { cn } from '@/lib/utils';
 // Note: In a real app, this would use a real auth hook.
 // We'll simulate it for now. This will be replaced by a proper hook later.
 import { useAuth } from '@/hooks/use-auth-sim';
+import { Input } from './ui/input';
 
 function NavLinks({ user, onLinkClick }: { user?: User | null, onLinkClick?: () => void }) {
   const pathname = usePathname();
@@ -136,10 +137,10 @@ export function Navbar() {
         </nav>
 
         <div className="flex items-center gap-2">
-            <Button variant="ghost" size="icon">
-                <Search />
-                <span className="sr-only">Search</span>
-            </Button>
+            <div className="relative">
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                <Input placeholder="Search..." className="pl-9 w-40 md:w-64" />
+            </div>
 
             {user ? (
                 <UserMenu user={user} />
