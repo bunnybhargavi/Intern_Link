@@ -12,7 +12,6 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
 import { Award, Star, CheckCircle, FileClock, XCircle, Send } from 'lucide-react';
-import { format } from 'date-fns';
 
 const statusIcons: { [key: string]: React.ReactNode } = {
   pending: <FileClock className="w-4 h-4 text-muted-foreground" />,

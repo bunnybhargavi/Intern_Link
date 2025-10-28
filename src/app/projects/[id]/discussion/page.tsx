@@ -14,7 +14,6 @@ import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Separator } from '@/components/ui/separator';
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -23,7 +22,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from '@/components/ui/breadcrumb';
-import { formatDistanceToNow } from 'date-fns';
+import { TimeAgo } from '@/components/TimeAgo';
 
 export default async function DiscussionPage({
   params,
@@ -91,14 +90,14 @@ export default async function DiscussionPage({
           <Card key={discussion.id}>
             <CardHeader>
               <CardTitle>{discussion.threadTitle}</CardTitle>
-              <div className="flex items-center gap-3 text-sm text-muted-foreground pt-2">
+              <div className="flex items-center flex-wrap gap-x-3 gap-y-1 text-sm text-muted-foreground pt-2">
                  <Avatar className="h-8 w-8">
                     <AvatarImage src={discussion.author?.avatarUrl} alt={discussion.author?.name} />
                     <AvatarFallback>{discussion.author?.name.charAt(0)}</AvatarFallback>
                 </Avatar>
                 <span className="font-medium">{discussion.author?.name}</span>
                 <span>&middot;</span>
-                <span>{formatDistanceToNow(new Date(discussion.createdAt), { addSuffix: true })}</span>
+                <TimeAgo date={discussion.createdAt} />
                  <span>&middot;</span>
                 <Badge variant={discussion.status === 'Open' ? 'secondary' : 'outline'}>{discussion.status}</Badge>
               </div>
