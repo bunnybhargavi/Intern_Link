@@ -46,10 +46,6 @@ function NavLinks({ user, onLinkClick }: { user?: User | null, onLinkClick?: () 
     setIsClient(true);
   }, []);
 
-  if (!isClient) {
-    return null; // Don't render on the server
-  }
-
   const baseLinks = [
     { href: '/', label: 'Home', icon: <Home /> },
   ];
@@ -59,14 +55,18 @@ function NavLinks({ user, onLinkClick }: { user?: User | null, onLinkClick?: () 
     ...(user.role === 'mentor' ? [{ href: '/mentor/dashboard', label: 'Dashboard', icon: <LayoutDashboard /> }] : []),
     { href: '/profile', label: 'Profile', icon: <UserIcon /> },
   ] : [];
+  
+  if (!isClient) {
+    return null;
+  }
 
   const links = [...baseLinks, ...userLinks];
 
   return (
     <>
       {links.map(({ href, label, icon }) => (
-        <Button key={href} variant="ghost" asChild className={cn(pathname === href && 'bg-accent')} onClick={onLinkClick}>
-          <Link href={href} className="flex items-center gap-2 justify-start">
+        <Button key={href} variant="ghost" asChild className={cn('justify-start', pathname === href && 'bg-accent')} onClick={onLinkClick}>
+          <Link href={href} className="flex items-center gap-2">
             {icon}
             {label}
           </Link>
@@ -136,6 +136,11 @@ function UserMenu({ user }: { user: User }) {
 export function Navbar() {
   const { user, loading } = useAuth();
   const [isMobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
 
   return (
     <header className="bg-card border-b sticky top-0 z-50">
@@ -153,12 +158,12 @@ export function Navbar() {
         </nav>
 
         <div className="flex items-center gap-2">
-            <div className="relative">
+            <div className="relative hidden md:block">
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                 <Input placeholder="Search..." className="pl-9 w-40 md:w-64" />
             </div>
 
-            {loading ? (
+            {isClient && (loading ? (
                 <Skeleton className="h-10 w-10 rounded-full" />
             ) : user ? (
                 <UserMenu user={user} />
@@ -166,7 +171,7 @@ export function Navbar() {
                 <Button asChild>
                     <Link href="/api/auth/login">Login</Link>
                 </Button>
-            )}
+            ))}
 
             {/* Mobile Nav Trigger */}
             <Sheet open={isMobileMenuOpen} onOpenChange={setMobileMenuOpen}>
@@ -176,7 +181,7 @@ export function Navbar() {
                   <span className="sr-only">Open menu</span>
                 </Button>
               </SheetTrigger>
-              <SheetContent side="right">
+              <SheetContent side="right" className="w-full max-w-sm">
                 <div className="p-4">
                   <div className="flex justify-between items-center mb-6">
                      <Link href="/" className="flex items-center gap-3" onClick={() => setMobileMenuOpen(false)}>
@@ -189,6 +194,10 @@ export function Navbar() {
                         <X />
                         <span className="sr-only">Close menu</span>
                     </Button>
+                  </div>
+                   <div className="relative mb-6">
+                      <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                      <Input placeholder="Search..." className="pl-9 w-full" />
                   </div>
                   <nav className="flex flex-col gap-4">
                     <NavLinks user={user} onLinkClick={() => setMobileMenuOpen(false)} />
