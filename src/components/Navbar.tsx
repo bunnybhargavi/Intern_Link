@@ -46,6 +46,10 @@ function NavLinks({ user, onLinkClick }: { user?: User | null, onLinkClick?: () 
     setIsClient(true);
   }, []);
 
+  if (!isClient) {
+    return null; // Don't render on the server
+  }
+
   const baseLinks = [
     { href: '/', label: 'Home', icon: <Home /> },
   ];
@@ -56,11 +60,7 @@ function NavLinks({ user, onLinkClick }: { user?: User | null, onLinkClick?: () 
     { href: '/profile', label: 'Profile', icon: <UserIcon /> },
   ] : [];
 
-  const links = isClient ? [...baseLinks, ...userLinks] : baseLinks;
-
-  if (!isClient && user) {
-    return null;
-  }
+  const links = [...baseLinks, ...userLinks];
 
   return (
     <>
