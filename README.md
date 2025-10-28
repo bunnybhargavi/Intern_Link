@@ -48,5 +48,8 @@ InternLink bridges the gap between **students** and **mentors** through 2–5 da
 
 ---
 
+## 🌐 Live Demo
+Check out the live version here: [InternLink Live Demo](https://neon-naiad-0c35cb.netlify.app/)
+
 
 **InternLink — Learn. Build. Earn. Verified.**
