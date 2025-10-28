@@ -40,11 +40,6 @@ import { Skeleton } from './ui/skeleton';
 
 function NavLinks({ user, onLinkClick }: { user?: User | null, onLinkClick?: () => void }) {
   const pathname = usePathname();
-  const [isClient, setIsClient] = useState(false);
-
-  useEffect(() => {
-    setIsClient(true);
-  }, []);
 
   const baseLinks = [
     { href: '/', label: 'Home', icon: <Home /> },
@@ -56,10 +51,6 @@ function NavLinks({ user, onLinkClick }: { user?: User | null, onLinkClick?: () 
     { href: '/profile', label: 'Profile', icon: <UserIcon /> },
   ] : [];
   
-  if (!isClient) {
-    return null;
-  }
-
   const links = [...baseLinks, ...userLinks];
 
   return (
@@ -153,9 +144,12 @@ export function Navbar() {
         </Link>
         
         {/* Desktop Nav */}
-        <nav className="hidden md:flex items-center gap-2">
-            <NavLinks user={user} />
-        </nav>
+        {isClient && (
+            <nav className="hidden md:flex items-center gap-2">
+                <NavLinks user={user} />
+            </nav>
+        )}
+
 
         <div className="flex items-center gap-2">
             <div className="relative hidden md:block">
@@ -174,37 +168,41 @@ export function Navbar() {
             ))}
 
             {/* Mobile Nav Trigger */}
-            <Sheet open={isMobileMenuOpen} onOpenChange={setMobileMenuOpen}>
-              <SheetTrigger asChild>
-                <Button variant="ghost" size="icon" className="md:hidden">
-                  <Menu />
-                  <span className="sr-only">Open menu</span>
-                </Button>
-              </SheetTrigger>
-              <SheetContent side="right" className="w-full max-w-sm">
-                <div className="p-4">
-                  <div className="flex justify-between items-center mb-6">
-                     <Link href="/" className="flex items-center gap-3" onClick={() => setMobileMenuOpen(false)}>
-                        <Logo />
-                        <span className="font-headline text-xl font-bold">
-                            InternLink
-                        </span>
-                    </Link>
-                    <Button variant="ghost" size="icon" onClick={() => setMobileMenuOpen(false)}>
-                        <X />
-                        <span className="sr-only">Close menu</span>
-                    </Button>
+            {isClient && 
+              <Sheet open={isMobileMenuOpen} onOpenChange={setMobileMenuOpen}>
+                <SheetTrigger asChild>
+                  <Button variant="ghost" size="icon" className="md:hidden">
+                    <Menu />
+                    <span className="sr-only">Open menu</span>
+                  </Button>
+                </SheetTrigger>
+                <SheetContent side="right" className="w-full max-w-sm p-0">
+                  <div className="flex h-full flex-col">
+                    <div className="p-4 flex justify-between items-center border-b">
+                      <Link href="/" className="flex items-center gap-3" onClick={() => setMobileMenuOpen(false)}>
+                          <Logo />
+                          <span className="font-headline text-xl font-bold">
+                              InternLink
+                          </span>
+                      </Link>
+                      <Button variant="ghost" size="icon" onClick={() => setMobileMenuOpen(false)}>
+                          <X />
+                          <span className="sr-only">Close menu</span>
+                      </Button>
+                    </div>
+                    <div className='p-4'>
+                      <div className="relative mb-6">
+                          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                          <Input placeholder="Search..." className="pl-9 w-full" />
+                      </div>
+                      <nav className="flex flex-col gap-4">
+                        <NavLinks user={user} onLinkClick={() => setMobileMenuOpen(false)} />
+                      </nav>
+                    </div>
                   </div>
-                   <div className="relative mb-6">
-                      <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                      <Input placeholder="Search..." className="pl-9 w-full" />
-                  </div>
-                  <nav className="flex flex-col gap-4">
-                    <NavLinks user={user} onLinkClick={() => setMobileMenuOpen(false)} />
-                  </nav>
-                </div>
-              </SheetContent>
-            </Sheet>
+                </SheetContent>
+              </Sheet>
+            }
         </div>
       </div>
     </header>
