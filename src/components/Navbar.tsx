@@ -15,6 +15,8 @@ import {
 import {
   Sheet,
   SheetContent,
+  SheetHeader,
+  SheetTitle,
   SheetTrigger,
 } from '@/components/ui/sheet';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -175,8 +177,8 @@ export function Navbar() {
                     </Button>
                   </SheetTrigger>
                   <SheetContent side="right" className="w-full max-w-sm p-0">
-                    <div className="flex h-full flex-col">
-                      <div className="p-4 flex justify-between items-center border-b">
+                    <SheetHeader className="p-4 flex flex-row justify-between items-center border-b">
+                       <SheetTitle className="sr-only">Mobile Menu</SheetTitle>
                         <Link href="/" className="flex items-center gap-3" onClick={() => setMobileMenuOpen(false)}>
                             <Logo />
                             <span className="font-headline text-xl font-bold">
@@ -187,7 +189,8 @@ export function Navbar() {
                             <X />
                             <span className="sr-only">Close menu</span>
                         </Button>
-                      </div>
+                    </SheetHeader>
+                    <div className="flex h-full flex-col">
                       <div className='p-4'>
                         <div className="relative mb-6">
                             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
